@@ -21,9 +21,9 @@
   <h2>statistika posjeta</h2>
   <p>
     Ako pristanete, posjete brojimo alatom Google Analytics 4. Bilježe se pregledane stranice,
-    radnje na njima (primjerice skrolanje i klikovi na vanjske poveznice), stranica s koje ste
-    došli, približna lokacija te vrsta uređaja i preglednika. Podatke koristimo za izvještavanje o
-    posjećenosti projekta financiranog sredstvima Europske unije, a ne za oglašavanje.
+    stranica s koje ste došli, približna lokacija te vrsta uređaja i preglednika. Podatke koristimo
+    za izvještavanje o posjećenosti projekta financiranog sredstvima Europske unije, a ne za
+    oglašavanje.
   </p>
   <p>
     Pravna osnova je vaš pristanak. Bez njega se Google Analytics uopće ne učitava. Uslugu pruža
