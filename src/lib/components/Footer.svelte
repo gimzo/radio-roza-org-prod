@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import logo from '$lib/assets/logo.svg';
+  import { consent } from '$lib/stores/consent.svelte';
 
   const year = new Date().getFullYear();
 
@@ -96,7 +97,10 @@
           target="_blank">cc by-sa 4.0</a
         >
       </span>
-      <span>ne koristimo kolačiće — čuvamo ih za goste u studiju</span>
+      <span>
+        <a href="/privatnost">privatnost</a> ·
+        <button type="button" onclick={() => (consent.open = true)}>kolačići</button>
+      </span>
       <span>radio roža · rijeka · {year}</span>
     </p>
   </div>
@@ -266,7 +270,20 @@
     text-underline-offset: 3px;
   }
 
-  .signoff-line a:hover {
+  .signoff-line button {
+    background: none;
+    border: 0;
+    color: var(--color-white);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .signoff-line a:hover,
+  .signoff-line button:hover {
     color: var(--color-black);
   }
 

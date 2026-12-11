@@ -9,6 +9,7 @@ const STATIC_PATHS = [
   '/arhiva',
   '/citaj-radio',
   '/program',
+  '/privatnost',
   '/emisije',
   '/kontakt',
   '/o-nama',

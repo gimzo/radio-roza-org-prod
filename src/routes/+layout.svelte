@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { afterNavigate } from '$app/navigation';
   import favicon from '$lib/assets/favicon.svg';
   import '$lib/styles/fonts.css';
   import '$lib/styles/tokens.css';
@@ -6,9 +7,19 @@
   import Nav from '$lib/components/Nav.svelte';
   import Player from '$lib/components/Player.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
+  import { consent } from '$lib/stores/consent.svelte';
+  import { trackPageView } from '$lib/utils/analytics';
   import { installState } from '$lib/stores/install.svelte';
 
   let { children } = $props();
+
+  $effect(() => consent.init());
+
+  // Prvo učitavanje ('enter') broji sam gtag; skok na sidro nije nova stranica
+  afterNavigate(({ type, from, to }) => {
+    if (type !== 'enter' && from?.url.pathname !== to?.url.pathname) trackPageView();
+  });
 
   // Slušatelj mora stajati ovdje, a ne u Nav-u: beforeinstallprompt zna stići
   // tek nakon interakcije sa stranicom, dakle možda prije nego je izbornik ikad
@@ -36,6 +47,7 @@
     {@render children()}
   </div>
   <Footer />
+  <ConsentBanner />
 </div>
 
 <style>
